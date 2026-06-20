@@ -1,0 +1,11 @@
+.env
+venv/
+bin/
+lib/
+include/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+pyvenv.cfg
+debug.log

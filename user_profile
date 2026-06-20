@@ -1,0 +1,54 @@
+from pydantic import BaseModel, validator
+
+
+class Income(BaseModel):
+    salary:  float= 0
+    freelance: float = 0
+    other: float = 0
+
+class expenses(BaseModel):
+    rent: float = 0
+    food: float = 0
+    transportation: float = 0
+    subscriptions: float = 0
+    other: float = 0
+
+class goal(BaseModel):
+    horizon: str
+    target: str
+    amount: float = 0
+
+class userProfile(BaseModel):
+    name: str
+    age: int
+    income: Income
+    expense: expenses
+    habits: str
+    goals: list[goal] = []
+
+    @validator("age")
+    def age_verify(cls,v):
+        if not (13<= v <= 120):
+            raise ValueError("Age must be atleast 13")
+        return v
+
+
+def parse_bank_statement(file_path: str) -> dict:
+    """
+    TODO: Parse PDF/CSV bank statement and return a profile dict.
+    Will replace manual income/expense entry when implemented.
+    """
+    return {
+        "income": {"salary": 0, "freelance": 0, "other": 0},
+        "expenses": {"rent": 0, "food": 0, "transport": 0, 
+                     "subscriptions": 0, "other": 0},
+        "habits": f"Auto-extracted from: {file_path}"
+    }
+
+def _get_float(prompt: str) -> float:
+    """Helper: safely read a dollar amount from the user."""
+    try:
+        return float(input(prompt).strip().replace(",", "") or "0")
+    except ValueError:
+        return 0.0
+    
